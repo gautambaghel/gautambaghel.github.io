@@ -20,21 +20,16 @@ The image bakes files in via `COPY . .`, so a plain restart does NOT pick up edi
 After changing HTML/CSS/JS/images/`app.py`/`templates/`, rebuild and recreate:
 
 ```bash
-cd /home/gautam/server/personal/gautam-site
-docker build -t gautam-site:latest .
-docker rm -f gautam-site
-docker run -d --name gautam-site --restart unless-stopped \
-  -p 8888:8888 \
-  --env-file /home/gautam/.config/systemd/user/gautam-site.env \
-  -v /home/gautam/server/personal/gautam-site/instance:/app/instance \
-  gautam-site:latest
+cd /home/gautam/server
+scripts/with_jellyfin_key.sh python3 scripts/server.py compose -- build gautam-site
+scripts/with_jellyfin_key.sh python3 scripts/server.py compose -- up -d --no-deps --force-recreate gautam-site
 ```
 
-- **Required env vars** (ADMIN_USERNAME/PASSWORD, FLASK_SECRET_KEY, etc.) live in
-  `~/.config/systemd/user/gautam-site.env`. The app refuses to boot without admin creds.
+- Runs from the home-server compose file (`gautam-site` service), not `docker run`.
+- **Required env vars** (ADMIN_USERNAME/PASSWORD, FLASK_SECRET_KEY, SMTP_USER/PASS) come
+  from Vault (`secret/server/root/GAUTAM_SITE_*`), rendered by Vault Agent into the
+  home-server `.env`. The app refuses to boot without admin creds.
 - **Bind mount:** only `instance/` (SQLite DB) is mounted; everything else is baked in.
-- A `gautam-site.service` systemd unit also exists (runs gunicorn directly on the host,
-  not Docker) but is **disabled**; the Docker container is the active deployment.
 
 ### Repo files
 

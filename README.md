@@ -54,34 +54,24 @@ It stores:
 - traffic logs for incoming requests
 - login success and failure audit events
 
-## Managed Service
+## Deployment
 
-The site is configured to run as a user-level `systemd` service:
-
-- service file: `~/.config/systemd/user/gautam-site.service`
-- environment file: `~/.config/systemd/user/gautam-site.env`
-
-The service uses `gunicorn` on port `8888`.
-
-Useful commands:
+The site runs as the `gautam-site` container in the
+[home-server](https://github.com/gautambaghel/home-server) compose stack (port `8888`),
+checked out at `personal/gautam-site`. Rebuild and recreate:
 
 ```bash
-systemctl --user status gautam-site.service
-systemctl --user restart gautam-site.service
-journalctl --user -u gautam-site.service -f
+cd /home/gautam/server
+scripts/with_jellyfin_key.sh python3 scripts/server.py compose -- build gautam-site
+scripts/with_jellyfin_key.sh python3 scripts/server.py compose -- up -d --no-deps --force-recreate gautam-site
+docker logs -f gautam-site
 ```
 
 ## Admin Credential Rotation
 
-The managed service reads the admin password from `~/.config/systemd/user/gautam-site.env`.
-
-To rotate the password:
-
-1. Update `ADMIN_PASSWORD` in the env file.
-2. Leave `ADMIN_SYNC_PASSWORD=true` enabled.
-3. Restart the service with `systemctl --user restart gautam-site.service`.
-
-On startup, the app re-hashes the password from the env file into SQLite so the new password takes effect immediately.
+Credentials live in Vault (`secret/server/root/GAUTAM_SITE_ADMIN_PASSWORD`).
+Rotate with `scripts/rotate_secrets.sh site-admin` in home-server. With
+`ADMIN_SYNC_PASSWORD=true`, the app re-hashes the new password into SQLite on startup.
 
 ## License
 

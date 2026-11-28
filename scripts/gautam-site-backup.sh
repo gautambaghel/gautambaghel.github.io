@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Backup script for the gautam-site portfolio (repo + SQLite DB + secrets).
+# Backup script for the gautam-site portfolio (repo + SQLite DB). Secrets live in Vault.
 # Creates a timestamped, owner-only tar.gz snapshot on the 14TB drive and
 # prunes old snapshots. Intended to be run by a systemd user timer.
 #
@@ -8,8 +8,6 @@ set -euo pipefail
 
 # --- Configuration ---------------------------------------------------------
 SRC_REPO="/home/gautam/server/personal/gautam-site"
-ENV_FILE="/home/gautam/.config/systemd/user/gautam-site.env"
-SERVICE_FILE="/home/gautam/.config/systemd/user/gautam-site.service"
 DB_FILE="${SRC_REPO}/instance/site.db"
 
 DEST_DIR="/media/gautam/GAUTAM_14TB/backups/gautam-site"
@@ -28,7 +26,7 @@ STAGE="$(mktemp -d /tmp/gautam-site-backup.XXXXXX)"
 trap 'rm -rf "$STAGE"' EXIT
 
 SNAP_ROOT="${STAGE}/gautam-site-${TS}"
-mkdir -p "$SNAP_ROOT/repo" "$SNAP_ROOT/secrets"
+mkdir -p "$SNAP_ROOT/repo"
 
 # --- 1. Repo (excluding the live DB + build/runtime junk) ------------------
 # The DB is copied separately below via a consistent SQLite backup.
@@ -57,8 +55,6 @@ else
 fi
 
 # --- 3. Secrets: env vars, passwords, systemd unit -------------------------
-[ -f "$ENV_FILE" ]     && cp -a "$ENV_FILE"     "$SNAP_ROOT/secrets/gautam-site.env"
-[ -f "$SERVICE_FILE" ] && cp -a "$SERVICE_FILE" "$SNAP_ROOT/secrets/gautam-site.service"
 
 # Record git HEAD so we know exactly which commit was live.
 if git -C "$SRC_REPO" rev-parse HEAD >/dev/null 2>&1; then
