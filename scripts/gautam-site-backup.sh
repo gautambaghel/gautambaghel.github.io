@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # --- Configuration ---------------------------------------------------------
-SRC_REPO="/home/gautam/gautambaghel.github.io"
+SRC_REPO="/home/gautam/server/personal/gautam-site"
 ENV_FILE="/home/gautam/.config/systemd/user/gautam-site.env"
 SERVICE_FILE="/home/gautam/.config/systemd/user/gautam-site.service"
 DB_FILE="${SRC_REPO}/instance/site.db"

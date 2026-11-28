@@ -20,13 +20,13 @@ The image bakes files in via `COPY . .`, so a plain restart does NOT pick up edi
 After changing HTML/CSS/JS/images/`app.py`/`templates/`, rebuild and recreate:
 
 ```bash
-cd /home/gautam/gautambaghel.github.io
+cd /home/gautam/server/personal/gautam-site
 docker build -t gautam-site:latest .
 docker rm -f gautam-site
 docker run -d --name gautam-site --restart unless-stopped \
   -p 8888:8888 \
   --env-file /home/gautam/.config/systemd/user/gautam-site.env \
-  -v /home/gautam/gautambaghel.github.io/instance:/app/instance \
+  -v /home/gautam/server/personal/gautam-site/instance:/app/instance \
   gautam-site:latest
 ```
 
