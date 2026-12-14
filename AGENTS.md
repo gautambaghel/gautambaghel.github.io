@@ -21,8 +21,8 @@ After changing HTML/CSS/JS/images/`app.py`/`templates/`, rebuild and recreate:
 
 ```bash
 cd /home/gautam/server
-scripts/with_jellyfin_key.sh python3 scripts/server.py compose -- build gautam-site
-scripts/with_jellyfin_key.sh python3 scripts/server.py compose -- up -d --no-deps --force-recreate gautam-site
+scripts/vault/with_jellyfin_key.sh python3 scripts/server.py compose -- build gautam-site
+scripts/vault/with_jellyfin_key.sh python3 scripts/server.py compose -- up -d --no-deps --force-recreate gautam-site
 ```
 
 - Runs from the home-server compose file (`gautam-site` service), not `docker run`.

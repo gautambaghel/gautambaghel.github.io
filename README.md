@@ -1,6 +1,6 @@
 # gautambaghel.github.io
 
-Personal portfolio website for Gautam Baghel - Senior Product Manager at HashiCorp.
+Personal portfolio website for Gautam Baghel - Staff AI Product Specialist at LaunchDarkly (previously Terraform at HashiCorp).
 
 ## Features
 
